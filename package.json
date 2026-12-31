@@ -6,6 +6,9 @@
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check src/main.js && npm run build"
+    "check": "npm run build && node --check main.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

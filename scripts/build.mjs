@@ -1,6 +1,14 @@
-import { copyFileSync } from "node:fs";
+import { build } from "esbuild";
 
-copyFileSync(
-  new URL("../src/main.js", import.meta.url),
-  new URL("../main.js", import.meta.url)
-);
+await build({
+  entryPoints: ["src/main.js"],
+  bundle: true,
+  external: ["obsidian", "electron"],
+  platform: "node",
+  format: "cjs",
+  target: "es2018",
+  outfile: "main.js",
+  minify: false,
+  sourcemap: false,
+  logLevel: "info"
+});

@@ -1,6 +1,6 @@
-const { Plugin, MarkdownView } = require("obsidian");
+import { Plugin, MarkdownView } from "obsidian";
 
-module.exports = class SimpleNoteWidth extends Plugin {
+export default class SimpleNoteWidth extends Plugin {
   async onload() {
     this.settings = {
       width: 85,
