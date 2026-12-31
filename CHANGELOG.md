@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- Remove unnecessary CSS overrides.
+- Improve theme compatibility.
+- Add reproducible production builds.
+- Adopt official Obsidian validation workflows.
+- Generate release artifact attestations.
+
 ## 1.0.0
 
 - Initial release.
