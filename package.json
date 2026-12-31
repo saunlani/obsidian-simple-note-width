@@ -1,0 +1,11 @@
+{
+  "name": "simple-note-width",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Adjust note width globally with a status bar slider or individually using note properties.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/main.js && npm run build"
+  }
+}
