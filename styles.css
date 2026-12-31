@@ -1,0 +1,25 @@
+.snw-enabled {
+  --file-line-width: var(--snw-width, 85%) !important;
+  --line-width: var(--snw-width, 85%) !important;
+}
+
+.snw-enabled .markdown-source-view.mod-cm6 .cm-sizer,
+.snw-enabled .markdown-preview-view .markdown-preview-sizer {
+  width: var(--snw-width, 85%) !important;
+  max-width: var(--snw-width, 85%) !important;
+  margin-inline: auto !important;
+}
+
+.snw-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.snw-status input[type="range"] {
+  width: 100px;
+}
+
+.snw-status span {
+  white-space: nowrap;
+}
