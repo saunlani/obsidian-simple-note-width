@@ -7,15 +7,19 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
 
@@ -23,11 +27,25 @@ jobs:
         run: |
           node --check main.js
           node -e '
-            const m = require("./manifest.json");
-            if (m.version !== process.env.GITHUB_REF_NAME) {
+            const manifest = require("./manifest.json");
+            const versions = require("./versions.json");
+
+            if (manifest.version !== process.env.GITHUB_REF_NAME) {
               throw new Error("Version mismatch");
             }
+
+            if (!versions[manifest.version]) {
+              throw new Error("Missing version mapping");
+            }
           '
+
+      - name: Attest release artifacts
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            styles.css
+            manifest.json
 
       - name: Publish release
         env:
@@ -35,5 +53,6 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             main.js manifest.json styles.css \
+            --verify-tag \
             --title "$GITHUB_REF_NAME" \
             --generate-notes

@@ -1,7 +1,7 @@
 {
   "id": "simple-note-width",
   "name": "Simple Note Width",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "Adjust note width globally with a status bar slider or individually using note properties.",
   "author": "Shaun Ittner",
