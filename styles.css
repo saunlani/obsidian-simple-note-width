@@ -1,13 +1,20 @@
-.snw-enabled {
-  --file-line-width: var(--snw-width, 85%) !important;
-  --line-width: var(--snw-width, 85%) !important;
+.workspace-leaf-content .snw-enabled,
+.workspace-leaf-content.snw-enabled {
+  --file-line-width: var(--snw-width, 85%);
+  --line-width: var(--snw-width, 85%);
 }
 
-.snw-enabled .markdown-source-view.mod-cm6 .cm-sizer,
-.snw-enabled .markdown-preview-view .markdown-preview-sizer {
-  width: var(--snw-width, 85%) !important;
-  max-width: var(--snw-width, 85%) !important;
-  margin-inline: auto !important;
+.workspace-leaf-content .snw-enabled
+.markdown-source-view.mod-cm6 .cm-sizer,
+.workspace-leaf-content.snw-enabled
+.markdown-source-view.mod-cm6 .cm-sizer,
+.workspace-leaf-content .snw-enabled
+.markdown-preview-view .markdown-preview-sizer,
+.workspace-leaf-content.snw-enabled
+.markdown-preview-view .markdown-preview-sizer {
+  width: var(--snw-width, 85%);
+  max-width: var(--snw-width, 85%);
+  margin-inline: auto;
 }
 
 .snw-status {
